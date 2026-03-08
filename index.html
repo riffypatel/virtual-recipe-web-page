@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Virtual Recipe Web Page</title>
+  <style>
+    /* Basic styles for the page */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+    h1 {
+      text-align: center;
+    }
+    .search-container {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    input[type="text"] {
+      padding: 10px;
+      width: 300px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      background-color: #28a745;
+      color: rgb(241, 245, 241);
+      border-radius: 4px;
+      margin-left: 10px;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+    .meal-details {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    .meal-details img {
+      width: 100%;
+      border-radius: 8px;
+    }
+    .ingredients ul {
+      list-style: none;
+      padding: 0;
+    }
+    .ingredients ul li {
+      padding: 4px 0;
+    }
+    .instructions {
+      white-space: pre-wrap;
+    }
+
+    /* Grid for results */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+/* Card hover + clickable feel */
+.meal-details {
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.meal-details:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+
+/* Back + action buttons */
+.btn {
+  border: 1px solid #0ebf1a;
+  background: #10bd32;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.btn:hover { background: #1ccf43; }
+
+.btn-primary {
+  background: #2e7d32;
+  border-color: #2e7d32;
+  color: white;
+}
+.btn-primary:hover { filter: brightness(0.95); }
+
+/* Recipe view animation */
+.recipe-view {
+  animation: fadeIn 180ms ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  background: #111;
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+.toast.show {
+  opacity: 0.95;
+  transform: translateY(0);
+}
+
+  </style>
+</head>
+<body>
+  <h1>Virtual Recipe Web Page</h1>
+  <div class="search-container">
+    <input type="text" id="search-input" placeholder="Enter food or meal name">
+    <button id="search-btn">Search</button>
+  </div>
+  <div id="result"></div>
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
